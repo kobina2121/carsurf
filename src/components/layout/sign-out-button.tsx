@@ -4,6 +4,7 @@ import { LogOut } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/lib/auth/client";
+import { clearPrivateCaches } from "@/lib/pwa/client";
 
 export function SignOutButton({
   className,
@@ -17,7 +18,8 @@ export function SignOutButton({
   async function onClick() {
     setPending(true);
     await signOut();
-    // Phase 7: also clear cached private data (My Bookings) from the service worker cache.
+    // Don't leave the previous user's bookings readable offline on this device.
+    await clearPrivateCaches();
     window.location.replace("/");
   }
 

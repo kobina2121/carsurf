@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CalendarCheck, CalendarX2, History } from "lucide-react";
 import { BookingCard, NextTripCard } from "@/components/bookings/booking-card";
+import { SaveForOffline } from "@/components/pwa/save-for-offline";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, EmptyState, PageHeader, Skeleton } from "@/components/ui/misc";
 import { requireUser } from "@/lib/auth/session";
@@ -88,6 +89,9 @@ async function Bookings({ searchParams }: Pick<PageProps<"/bookings">, "searchPa
           {(tab === "upcoming" ? list.slice(1) : list).map((b) => (
             <BookingCard key={b.id} booking={b} />
           ))}
+          {tab === "upcoming" ? (
+            <SaveForOffline urls={list.slice(0, 10).map((b) => `/bookings/${b.id}`)} />
+          ) : null}
         </div>
       )}
     </div>

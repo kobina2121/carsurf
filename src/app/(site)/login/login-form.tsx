@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { GoogleButton, OrDivider } from "@/components/auth/google-button";
+import { clearPrivateCaches } from "@/lib/pwa/client";
 import { Field, FormError, Input } from "@/components/ui/form";
 import { signIn } from "@/lib/auth/client";
 
@@ -42,6 +43,7 @@ export function LoginForm({ google }: { google: boolean }) {
     }
     // Full load so every server-rendered part (header, tab bar) picks up the new session.
     // (router.replace + router.refresh together can stall in Next 16.)
+    await clearPrivateCaches();
     window.location.replace(next);
   }
 
