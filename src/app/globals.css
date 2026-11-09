@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/*
+ * CarSurf design tokens, from the logo: royal blue #0A5BD9 and navy #0B1C3D.
+ * Light by default, dark follows the system setting.
+ */
+:root {
+  --background: #f5f7fc;
+  --surface: #ffffff;
+  --surface-muted: #edf1f9;
+  --foreground: #0b1c3d;
+  --muted-foreground: #53607a;
+  --border: #dbe2ef;
+
+  --primary: #0a5bd9;
+  --primary-hover: #084bb5;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e7effd;
+
+  --navy: #0b1c3d;
+  --navy-foreground: #ffffff;
+
+  --accent: #f5a524;
+
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #c2410c;
+  --danger-soft: #ffedd5;
+
+  --shadow-card: 0 1px 2px rgb(11 28 61 / 0.05), 0 4px 14px rgb(11 28 61 / 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #060e20;
+    --surface: #0c1830;
+    --surface-muted: #14223f;
+    --foreground: #e8eefb;
+    --muted-foreground: #9aa8c4;
+    --border: #22304f;
+
+    --primary: #3d7ff5;
+    --primary-hover: #5a93f7;
+    --primary-foreground: #ffffff;
+    --primary-soft: #12264d;
+
+    --navy: #0a1630;
+    --navy-foreground: #ffffff;
+
+    --success: #4ade80;
+    --success-soft: #12301d;
+    --warning: #fbbf24;
+    --warning-soft: #33280c;
+    --danger: #fb923c;
+    --danger-soft: #3a1e0c;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --shadow-card: var(--shadow-card);
+  /* Instagram-style: each phone's own system font (San Francisco on iPhone, Roboto on Android). */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: var(--font-geist-mono);
+  /* Headings share the system font; Poppins is kept only for the CarSurf wordmark. */
+  --font-brand: var(--font-sans);
+  --font-logo: var(--font-poppins);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * iOS Safari gives date inputs a fixed intrinsic width, so they spill out of narrow
+ * grid columns. Let them shrink like other inputs and keep the date left-aligned.
+ */
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  /* Inputs are h-11 (2.75rem) with a 1px border; centre the date vertically. */
+  line-height: calc(2.75rem - 2px);
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Room for the floating phone tab bar and the iPhone home indicator. */
+.pb-tabbar {
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .pb-tabbar {
+    padding-bottom: 0;
+  }
+}
+
+/* ---------- Splash screen and first-launch intro (src/components/intro) ---------- */
+
+/* Hidden unless the launch script in <head> set html[data-intro] before first paint. */
+.app-intro {
+  display: none;
+}
+html[data-intro] .app-intro {
+  display: flex;
+}
+html[data-intro] body {
+  overflow: hidden;
+}
+
+@keyframes splash-mark {
+  from {
+    opacity: 0;
+    transform: translateX(-24px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes splash-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes splash-road {
+  from {
+    left: -35%;
+  }
+  to {
+    left: 100%;
+  }
+}
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-intro *,
+  .app-intro {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
