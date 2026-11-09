@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Poppins } from "next/font/google";
 import { SerwistProvider } from "@serwist/turbopack/react";
 import { introLaunchScript } from "@/components/intro/app-intro";
+import { UpdatePrompt } from "@/components/pwa/update-prompt";
 import { installCaptureScript } from "@/lib/pwa/cache-names";
 import appleSplash from "./apple-splash.json";
 import "./globals.css";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <SerwistProvider swUrl="/serwist/sw.js" disable={disableServiceWorker}>
           {children}
+          <UpdatePrompt />
         </SerwistProvider>
       </body>
     </html>
