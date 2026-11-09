@@ -8,10 +8,15 @@ import { OfflineBanner } from "@/components/pwa/offline-banner";
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="pb-tabbar flex min-h-dvh flex-col">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <AppIntro />
       <SiteHeader />
       <OfflineBanner />
-      <main className="flex-1 lg:pb-16">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1 outline-none lg:pb-16">
+        {children}
+      </main>
       <Suspense fallback={null}>
         <InstallPrompt />
       </Suspense>

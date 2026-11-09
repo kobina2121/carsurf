@@ -86,7 +86,9 @@ export function IntroSlides({
       <div
         ref={track}
         onScroll={onScroll}
-        className="flex flex-1 snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overscroll-x-contain [&::-webkit-scrollbar]:hidden"
+        // Focusable so keyboard users can move between slides with the arrow keys.
+        tabIndex={0}
+        className="focus-visible:outline-primary flex flex-1 snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overscroll-x-contain [&::-webkit-scrollbar]:hidden"
         aria-roledescription="carousel"
         aria-label="How CarSurf works"
       >
