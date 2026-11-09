@@ -14,7 +14,11 @@ async function main() {
   await connectDB();
   const company = await Company.findOne({ status: "active" }).lean();
   const car = await Car.findOne({ companyId: company!._id, isAvailable: true }).lean();
-  const users = await mongoose.connection.db!.collection("user").find({ role: "user" }).limit(5).toArray();
+  const users = await mongoose.connection
+    .db!.collection("user")
+    .find({ role: "user" })
+    .limit(5)
+    .toArray();
   if (!car || users.length < 2) throw new Error("Run `npm run seed` first.");
 
   // A window far in the future with no existing bookings.
@@ -36,7 +40,10 @@ async function main() {
 
   const ok = results.filter((r) => r.status === "fulfilled");
   const taken = results.filter(
-    (r) => r.status === "rejected" && r.reason instanceof BookingError && r.reason.code === "DATES_TAKEN",
+    (r) =>
+      r.status === "rejected" &&
+      r.reason instanceof BookingError &&
+      r.reason.code === "DATES_TAKEN",
   );
   const other = results.filter((r) => r.status === "rejected" && !taken.includes(r));
 
@@ -60,9 +67,13 @@ async function main() {
     pickupDate: { $gte: new Date(pickup + "T00:00:00Z") },
   });
 
-  console.log(`${attempts} concurrent overlapping attempts → ${ok.length} booked, ${taken.length} rejected as DATES_TAKEN, ${other.length} other errors`);
+  console.log(
+    `${attempts} concurrent overlapping attempts → ${ok.length} booked, ${taken.length} rejected as DATES_TAKEN, ${other.length} other errors`,
+  );
   for (const r of other) console.log("  unexpected:", (r as PromiseRejectedResult).reason);
-  console.log(`back-to-back bookings (return day = next pickup day): ${backToBack.reference}, ${backToBack2.reference} → both allowed`);
+  console.log(
+    `back-to-back bookings (return day = next pickup day): ${backToBack.reference}, ${backToBack2.reference} → both allowed`,
+  );
   const pass = ok.length === 1 && taken.length === attempts - 1 && other.length === 0;
   console.log(pass ? "PASS" : "FAIL");
   process.exit(pass ? 0 : 1);

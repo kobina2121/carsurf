@@ -181,7 +181,9 @@ async function ensureDemoBookings(userId: mongoose.Types.ObjectId) {
     const pickup = utcDate(addDays(today, plan.start));
     const ret = utcDate(addDays(pickup, plan.days));
     // A car of an active company that's free for these dates.
-    const companies = await Company.find({ status: "active" }).select("_id name slug address").lean();
+    const companies = await Company.find({ status: "active" })
+      .select("_id name slug address")
+      .lean();
     for (const company of companies) {
       const car = await Car.findOne({ companyId: company._id, isAvailable: true })
         .sort({ featured: -1 })
