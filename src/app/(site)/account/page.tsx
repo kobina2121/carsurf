@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { SignOutButton } from "@/components/layout/sign-out-button";
+import { InstallMenuItem } from "@/components/pwa/install-prompt";
 import { Container, Skeleton } from "@/components/ui/misc";
 import { requireUser } from "@/lib/auth/session";
 import { ROLE_LABELS } from "@/lib/constants";
@@ -98,6 +99,7 @@ async function Account() {
       </MenuGroup>
 
       <MenuGroup title="CarSurf">
+        <InstallMenuItem />
         <MenuItem href="/welcome" icon={Sparkles} label="How CarSurf works" />
         <MenuItem
           href="/list-your-company"
