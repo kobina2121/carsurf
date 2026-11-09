@@ -1,28 +1,14 @@
 "use client";
 
-import { useState, useSyncExternalStore, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarCheck, HandCoins, Loader2, LogIn, WifiOff } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { bookCar } from "@/lib/actions/bookings";
+import { useOnline } from "@/lib/pwa/client";
 import { parseDateRange } from "@/lib/dates";
 import { formatMoney } from "@/lib/utils";
 import { DateRangeFields } from "./date-range-fields";
-
-function subscribeOnline(cb: () => void) {
-  window.addEventListener("online", cb);
-  window.addEventListener("offline", cb);
-  return () => {
-    window.removeEventListener("online", cb);
-    window.removeEventListener("offline", cb);
-  };
-}
-const useOnline = () =>
-  useSyncExternalStore(
-    subscribeOnline,
-    () => navigator.onLine,
-    () => true,
-  );
 
 /**
  * Price, dates and the Book button on the car page. Shows the live total
