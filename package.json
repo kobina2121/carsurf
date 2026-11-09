@@ -15,7 +15,8 @@
     "test:booking": "tsx --env-file=.env.local scripts/test-double-booking.ts",
     "test:status": "tsx --env-file=.env.local scripts/test-booking-status.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.18",
@@ -35,11 +36,14 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.0",
     "@serwist/turbopack": "^9.5.13",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotenv": "^18.0.10",
     "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",

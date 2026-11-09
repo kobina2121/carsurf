@@ -51,6 +51,10 @@ export const auth = betterAuth({
   },
   rateLimit: {
     // Stored in MongoDB so limits hold across serverless instances. Off in dev by default.
+    // The e2e test server (E2E_TESTING=1) turns it off; never on a Vercel production deploy.
+    ...(process.env.E2E_TESTING === "1" && process.env.VERCEL_ENV !== "production"
+      ? { enabled: false }
+      : {}),
     storage: "database",
     window: 60,
     max: 100,
