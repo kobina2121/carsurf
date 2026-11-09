@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Car as CarIcon, Cog, MapPin, Star, Users } from "lucide-react";
 import { Card } from "@/components/ui/misc";
@@ -18,13 +19,14 @@ export function CompanyLogo({
 }) {
   if (logoUrl) {
     return (
-      // Logos come from blob storage (Phase 2); next/image remote patterns are set up then.
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={logoUrl}
-        alt=""
-        className={cn("border-border size-12 rounded-xl border object-cover", className)}
-      />
+      <span
+        className={cn(
+          "border-border relative block size-12 shrink-0 overflow-hidden rounded-xl border",
+          className,
+        )}
+      >
+        <Image src={logoUrl} alt="" fill sizes="96px" className="object-cover" />
+      </span>
     );
   }
   return (
@@ -40,19 +42,25 @@ export function CompanyLogo({
   );
 }
 
+/** Car photo (optimized, lazy-loaded) or a branded placeholder when there's none. */
 export function CarPhoto({
   url,
   alt,
   className,
+  sizes = "(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw",
+  preload = false,
 }: {
   url?: string;
   alt: string;
   className?: string;
+  sizes?: string;
+  preload?: boolean;
 }) {
   if (url) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={url} alt={alt} className={cn("aspect-[4/3] w-full object-cover", className)} />
+      <div className={cn("relative aspect-[4/3] w-full overflow-hidden", className)}>
+        <Image src={url} alt={alt} fill sizes={sizes} preload={preload} className="object-cover" />
+      </div>
     );
   }
   return (

@@ -24,7 +24,12 @@ export function PhotoGallery({ photos, alt }: { photos: string[]; alt: string })
               photos.length > 1 ? "w-[88%]" : "w-full",
             )}
           >
-            <CarPhoto url={url} alt={`${alt}, photo ${i + 1} of ${photos.length}`} />
+            <CarPhoto
+              url={url}
+              alt={`${alt}, photo ${i + 1} of ${photos.length}`}
+              sizes="90vw"
+              preload={i === 0}
+            />
           </div>
         ))}
       </div>
@@ -36,7 +41,13 @@ export function PhotoGallery({ photos, alt }: { photos: string[]; alt: string })
             thumbs.length ? "col-span-2" : "col-span-4",
           )}
         >
-          <CarPhoto url={photos[0]} alt={alt} className="aspect-auto h-full" />
+          <CarPhoto
+            url={photos[0]}
+            alt={alt}
+            className="aspect-auto h-full"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            preload
+          />
         </div>
         {thumbs.map((url, i) => (
           <div
@@ -53,6 +64,7 @@ export function PhotoGallery({ photos, alt }: { photos: string[]; alt: string })
               url={url}
               alt={`${alt}, photo ${i + 2} of ${photos.length}`}
               className="aspect-auto h-full"
+              sizes="25vw"
             />
           </div>
         ))}
