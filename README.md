@@ -46,6 +46,9 @@ Used when recording the sign-up demo on the iOS Simulator (created through the s
 | `npm run create-admin` | Create or promote the admin from `ADMIN_EMAIL` / `ADMIN_PASSWORD` |
 | `npm run icons` | Regenerate the app icons and logo from `scripts/generate-icons.mjs` |
 | `npm run typecheck` / `npm run lint` | Type and lint checks |
+| `npm test` | Unit tests (Vitest) |
+| `npm run test:e2e` | End-to-end tests (Playwright, desktop + mobile). Needs `npm run db` and `npm run build` first; starts its own server on port 3100 and removes its test data |
+| `npm run test:booking` / `npm run test:status` | Double-booking and booking-status rule checks against the dev database |
 
 ## Project layout
 
@@ -66,6 +69,10 @@ src/
 scripts/             dev database, seed, create-admin, icon generator
 public/brand/        logo mark (SVG)
 ```
+
+## Deploying
+
+See [DEPLOY.md](DEPLOY.md) (Vercel + MongoDB Atlas + Vercel Blob).
 
 ## Google sign-in
 

@@ -211,11 +211,11 @@ pending ──confirm──▶ confirmed ──complete──▶ completed
 
 ## Phase 8: Polish & launch
 
-- [ ] Mobile pass on every page (filters in a bottom sheet, touch targets ≥ 44px)
-- [ ] Accessibility pass: keyboard navigation, focus states, labels, contrast
-- [ ] Performance: `next/image` for all photos, MongoDB indexes checked with `explain()`, caching for public pages
-- [ ] Error pages (404/500), form error states, logging
-- [ ] Tests:
+- [x] Mobile pass on every page (filters in a bottom sheet, touch targets ≥ 44px)
+- [x] Accessibility pass: keyboard navigation, focus states, labels, contrast
+- [x] Performance: `next/image` for all photos, MongoDB indexes checked with `explain()`, caching for public pages
+- [x] Error pages (404/500), form error states, logging
+- [x] Tests:
   - unit: price and day calculation, status transitions, date validation
   - integration: concurrent overlapping bookings are rejected (against a test database, or `mongodb-memory-server` in replica-set mode, which transactions need)
   - e2e (Playwright): search → book → cancel; admin creates company + car; application → approve; offline view of a booking
@@ -225,6 +225,8 @@ pending ──confirm──▶ confirmed ──complete──▶ completed
 **Done when:** the full renter journey and the admin journey work on a phone in production, including from the installed app.
 
 ---
+
+**Status (2026-11-09):** code side done. Error pages (404, site/admin errors, global), optimized images (`next/image`, AVIF/WebP), security headers, skip links and focus outlines, unit tests (29, Vitest), end-to-end tests (Playwright, desktop + mobile: booking, double booking, cancel, admin catalog, applications, offline, axe accessibility), GitHub Actions CI. **Still to do:** create the MongoDB Atlas cluster and Vercel project, add the domain, create the production admin. Step-by-step in [DEPLOY.md](DEPLOY.md).
 
 ## Data model (v1, MongoDB collections)
 
