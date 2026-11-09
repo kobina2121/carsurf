@@ -6,6 +6,7 @@ import { Loader2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/form";
 import { cancelMyBooking } from "@/lib/actions/booking-status";
+import { useOnline } from "@/lib/pwa/client";
 
 const REASONS = ["My plans changed", "I found another car", "I booked the wrong dates", "Other"];
 
@@ -16,6 +17,7 @@ export function CancelBooking({ bookingId }: { bookingId: string }) {
   const [reason, setReason] = useState(REASONS[0]!);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const online = useOnline();
 
   function confirm() {
     setError(null);
@@ -28,6 +30,14 @@ export function CancelBooking({ bookingId }: { bookingId: string }) {
       setOpen(false);
       router.refresh();
     });
+  }
+
+  if (!online) {
+    return (
+      <Button variant="outline" disabled className="w-full">
+        Cancelling needs a connection
+      </Button>
+    );
   }
 
   if (!open) {
