@@ -1,0 +1,52 @@
+{
+  "name": "carsurf",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db": "tsx scripts/dev-db.ts",
+    "seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "create-admin": "tsx --env-file=.env.local scripts/create-admin.ts",
+    "icons": "node scripts/generate-icons.mjs",
+    "test:booking": "tsx --env-file=.env.local scripts/test-double-booking.ts",
+    "test:status": "tsx --env-file=.env.local scripts/test-booking-status.ts"
+  },
+  "dependencies": {
+    "@better-auth/mongo-adapter": "^1.7.18",
+    "@vercel/blob": "^2.8.2",
+    "bcryptjs": "^3.0.3",
+    "better-auth": "^1.7.18",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.70.0",
+    "mongodb": "^7.8.0",
+    "mongoose": "^9.12.0",
+    "next": "16.4.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@serwist/turbopack": "^9.5.13",
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.5",
+    "mongodb-memory-server": "^11.3.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "serwist": "^9.5.13",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}
