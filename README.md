@@ -81,4 +81,4 @@ New Google users get a renter account automatically; an existing email account i
 
 - **Auth:** Better Auth owns the `user`, `session`, `account`, `verification` and `rateLimit` collections. Change users through `auth.api` (roles and bans via the admin plugin), not by writing to those collections.
 - **Next.js 16 + Cache Components:** anything that reads the session or does a live database read must sit inside `<Suspense>`; live reads call `await connection()` first. Catalog reads use `"use cache"` with cache tags (`CATALOG_TAGS`), so admin edits must call `updateTag`/`revalidateTag`.
-- **PWA:** the service worker never caches `/admin`, `/account`, `/bookings` or `/api/auth`. Offline support for bookings is Phase 7.
+- **PWA:** caching rules are in `src/app/sw.ts`. `/admin`, `/account` and `/api/auth` are never cached; booking pages are saved for offline use and cleared on log in/out. New versions show a "New version available" prompt. To test the service worker, use `npm run build && npm start` (it's off in `npm run dev`). If `npm run db` ever fails, delete `.mongo-data/` to start with an empty database.

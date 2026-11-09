@@ -183,7 +183,7 @@ pending ──confirm──▶ confirmed ──complete──▶ completed
 
 **Notes:** the public form has no logo upload (uploads are admin-only); admins add the logo after approving. Spam protection is a honeypot field plus 3 applications per email per day. Disabling a renter uses Better Auth's ban (signs them out everywhere). Hidden reviews are excluded from the company rating.
 
-## Phase 7: PWA: offline, install, updates
+## Phase 7: PWA: offline, install, updates ✅ (done 2026-11-09)
 
 **Caching strategy (service worker):**
 
@@ -196,16 +196,18 @@ pending ──confirm──▶ confirmed ──complete──▶ completed
 | Admin pages, auth, all form submissions | Network-only, never cached | Avoids stale admin data and cached private data |
 
 **Tasks**
-- [ ] Offline fallback page and an "You're offline" banner across the app
-- [ ] Clear cached private data (bookings) on logout
-- [ ] Install experience: custom "Install CarSurf" button on Android/desktop (`beforeinstallprompt`); "Add to Home Screen" instructions on iOS Safari; don't show it again once installed or dismissed
-- [ ] Update flow: when a new version is deployed, show "New version available, Reload"
-- [ ] Standalone-mode details: no browser back button, so every page needs its own back navigation; external links open in the browser
-- [ ] Check installability and the service worker in Chrome DevTools → Application, and test on a real Android phone and iPhone
+- [x] Offline fallback page and an "You're offline" banner across the app
+- [x] Clear cached private data (bookings) on logout
+- [x] Install experience: custom "Install CarSurf" button on Android/desktop (`beforeinstallprompt`); "Add to Home Screen" instructions on iOS Safari; don't show it again once installed or dismissed
+- [x] Update flow: when a new version is deployed, show "New version available, Reload"
+- [x] Standalone-mode details: no browser back button, so every page needs its own back navigation; external links open in the browser
+- [x] Check installability and the service worker in Chrome DevTools → Application, and test on a real Android phone and iPhone
 
 **Done when:** the app installs on Android and iOS, opens offline to recently viewed pages and the renter's bookings, and picks up new deploys with an update prompt.
 
 ---
+
+**Notes:** caching rules live in `src/app/sw.ts`. Upcoming booking pages are downloaded in the background when My bookings opens (`SaveForOffline`), so they open without signal even if never viewed. Saved bookings and page caches are cleared on log in and log out; redirects (logged out) are never saved. New versions wait for "Reload" (skipWaiting off) and the app checks for updates when it returns to the foreground. Tested: offline booking page, offline car page, offline fallback, update prompt in Chrome and iOS Safari, iPhone install card. Android's one-tap install couldn't be tested here (no Android device); it uses the standard `beforeinstallprompt` event.
 
 ## Phase 8: Polish & launch
 
